@@ -97,6 +97,7 @@ list_tools() {
 1) linux-archive-extractor (command: extract, function: ext)
 2) linux-server-management (command: server-hardening)
 3) linux-renaming-tool (function: rename)
+4) linux-docker-cleanup (command: docker-cleanup)
 EOF
 }
 
@@ -114,7 +115,7 @@ parse_tools() {
   local token
 
   if [[ -z "$input" || "$input" == "all" ]]; then
-    SELECTED=(archive server renaming)
+    SELECTED=(archive server renaming docker)
     return 0
   fi
 
@@ -129,6 +130,9 @@ parse_tools() {
         ;;
       3|rename|renaming|linux-renaming-tool)
         add_unique renaming
+        ;;
+      4|docker|docker-cleanup|linux-docker-cleanup)
+        add_unique docker
         ;;
       *)
         echo "Unknown selection: $token"
@@ -158,18 +162,18 @@ SELECTED=()
 if [[ -n "$TOOLS_ARG" ]]; then
   parse_tools "$TOOLS_ARG" || exit 1
 elif [[ "$SELECT_MODE" == "all" ]]; then
-  SELECTED=(archive server renaming)
+  SELECTED=(archive server renaming docker)
 elif [[ "$SELECT_MODE" == "prompt" ]]; then
   if [[ -t 0 ]]; then
     prompt_select_tools || exit 1
   else
-    SELECTED=(archive server renaming)
+    SELECTED=(archive server renaming docker)
   fi
 else
   if [[ -t 0 ]]; then
     prompt_select_tools || exit 1
   else
-    SELECTED=(archive server renaming)
+    SELECTED=(archive server renaming docker)
   fi
 fi
 
@@ -227,6 +231,10 @@ fi
 
 if selected renaming; then
   add_source_line "source \"$ROOT_DIR/linux-renaming-tool/rename.sh\""
+fi
+
+if selected docker; then
+  install_command "$ROOT_DIR/linux-docker-cleanup/docker-cleanup.sh" "docker-cleanup"
 fi
 
 if [[ "$COMMANDS_INSTALLED" == true && ":$PATH:" != *":$BIN_DIR:"* ]]; then

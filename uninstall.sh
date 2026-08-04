@@ -118,6 +118,9 @@ fi
 if is_source_installed "$SOURCE_RENAME"; then
   AVAILABLE+=(renaming)
 fi
+if is_command_installed "$BIN_DIR/docker-cleanup" "$ROOT_DIR/linux-docker-cleanup/docker-cleanup.sh"; then
+  AVAILABLE+=(docker)
+fi
 
 if [[ ${#AVAILABLE[@]} -eq 0 ]]; then
   echo "No installed tools found."
@@ -142,6 +145,9 @@ list_tools() {
   fi
   if is_available renaming; then
     echo "3) linux-renaming-tool (function: rename)"
+  fi
+  if is_available docker; then
+    echo "4) linux-docker-cleanup (command: docker-cleanup)"
   fi
 }
 
@@ -174,6 +180,9 @@ parse_tools() {
         ;;
       3|rename|renaming|linux-renaming-tool)
         add_unique renaming
+        ;;
+      4|docker|docker-cleanup|linux-docker-cleanup)
+        add_unique docker
         ;;
       *)
         echo "Unknown selection: $token"
@@ -310,6 +319,10 @@ fi
 
 if selected server; then
   remove_command "$BIN_DIR/server-hardening" "$ROOT_DIR/linux-server-management/server-hardening.sh"
+fi
+
+if selected docker; then
+  remove_command "$BIN_DIR/docker-cleanup" "$ROOT_DIR/linux-docker-cleanup/docker-cleanup.sh"
 fi
 
 echo "Done. Restart your shell or run: source \"$RC_FILE\""
