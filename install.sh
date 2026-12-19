@@ -98,6 +98,7 @@ list_tools() {
 2) linux-server-management (command: server-hardening)
 3) linux-renaming-tool (function: rename)
 4) linux-docker-cleanup (command: docker-cleanup)
+5) linux-port-killer (command: killport)
 EOF
 }
 
@@ -115,7 +116,7 @@ parse_tools() {
   local token
 
   if [[ -z "$input" || "$input" == "all" ]]; then
-    SELECTED=(archive server renaming docker)
+    SELECTED=(archive server renaming docker port)
     return 0
   fi
 
@@ -133,6 +134,9 @@ parse_tools() {
         ;;
       4|docker|docker-cleanup|linux-docker-cleanup)
         add_unique docker
+        ;;
+      5|port|port-killer|killport|linux-port-killer)
+        add_unique port
         ;;
       *)
         echo "Unknown selection: $token"
@@ -162,18 +166,18 @@ SELECTED=()
 if [[ -n "$TOOLS_ARG" ]]; then
   parse_tools "$TOOLS_ARG" || exit 1
 elif [[ "$SELECT_MODE" == "all" ]]; then
-  SELECTED=(archive server renaming docker)
+  SELECTED=(archive server renaming docker port)
 elif [[ "$SELECT_MODE" == "prompt" ]]; then
   if [[ -t 0 ]]; then
     prompt_select_tools || exit 1
   else
-    SELECTED=(archive server renaming docker)
+    SELECTED=(archive server renaming docker port)
   fi
 else
   if [[ -t 0 ]]; then
     prompt_select_tools || exit 1
   else
-    SELECTED=(archive server renaming docker)
+    SELECTED=(archive server renaming docker port)
   fi
 fi
 
@@ -235,6 +239,10 @@ fi
 
 if selected docker; then
   install_command "$ROOT_DIR/linux-docker-cleanup/docker-cleanup.sh" "docker-cleanup"
+fi
+
+if selected port; then
+  install_command "$ROOT_DIR/linux-port-killer/killport.sh" "killport"
 fi
 
 if [[ "$COMMANDS_INSTALLED" == true && ":$PATH:" != *":$BIN_DIR:"* ]]; then

@@ -121,6 +121,9 @@ fi
 if is_command_installed "$BIN_DIR/docker-cleanup" "$ROOT_DIR/linux-docker-cleanup/docker-cleanup.sh"; then
   AVAILABLE+=(docker)
 fi
+if is_command_installed "$BIN_DIR/killport" "$ROOT_DIR/linux-port-killer/killport.sh"; then
+  AVAILABLE+=(port)
+fi
 
 if [[ ${#AVAILABLE[@]} -eq 0 ]]; then
   echo "No installed tools found."
@@ -148,6 +151,9 @@ list_tools() {
   fi
   if is_available docker; then
     echo "4) linux-docker-cleanup (command: docker-cleanup)"
+  fi
+  if is_available port; then
+    echo "5) linux-port-killer (command: killport)"
   fi
 }
 
@@ -183,6 +189,9 @@ parse_tools() {
         ;;
       4|docker|docker-cleanup|linux-docker-cleanup)
         add_unique docker
+        ;;
+      5|port|port-killer|killport|linux-port-killer)
+        add_unique port
         ;;
       *)
         echo "Unknown selection: $token"
@@ -323,6 +332,10 @@ fi
 
 if selected docker; then
   remove_command "$BIN_DIR/docker-cleanup" "$ROOT_DIR/linux-docker-cleanup/docker-cleanup.sh"
+fi
+
+if selected port; then
+  remove_command "$BIN_DIR/killport" "$ROOT_DIR/linux-port-killer/killport.sh"
 fi
 
 echo "Done. Restart your shell or run: source \"$RC_FILE\""

@@ -12,6 +12,7 @@ This repository groups small, focused tools into SEO-friendly folders with clear
 - **linux-server-management**: Server hardening and security auditing. See linux-server-management/README.md
 - **linux-renaming-tool**: Rename files to a prefix with sequential numbering. See linux-renaming-tool/README.md
 - **linux-docker-cleanup**: Free space from dangling Docker images and unused Docker data. See linux-docker-cleanup/README.md
+- **linux-port-killer**: Stop whatever process is listening on a TCP port. See linux-port-killer/README.md
 
 ## Install (global)
 
@@ -27,7 +28,7 @@ source ~/.bashrc  # or ~/.zshrc
 
 What it does:
 
-- Adds `extract`, `server-hardening`, and `docker-cleanup` to `~/.local/bin` (copies by default)
+- Adds `extract`, `server-hardening`, `docker-cleanup`, and `killport` to `~/.local/bin` (copies by default)
 - Sources the extractor and renaming tools in your shell rc file so `ext` and `rename` are always available
 - Warns if `~/.local/bin` is not on your PATH
 
